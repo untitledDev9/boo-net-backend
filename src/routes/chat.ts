@@ -8,6 +8,7 @@ import { HttpError } from '../middleware/errors.js';
 import { signChatSocketToken } from '../realtime.js';
 import {
   CHAT_ROLES,
+  CHAT_TOPICS,
   isStaffOnline,
   markReadByStaff,
   markReadByVisitor,
@@ -34,6 +35,7 @@ const startBody = z.object({
   name: z.string().trim().min(1, 'Your name is required').max(80),
   email: z.string().trim().toLowerCase().email('Enter a valid email').max(200),
   message: text,
+  topic: z.enum(CHAT_TOPICS).optional(),
   website: z.string().max(200).optional(), // honeypot
 });
 
@@ -59,7 +61,7 @@ export function publicChatRouter(): Router {
       res.status(201).json({ ok: true }); // bots get a success response and nothing is stored
       return;
     }
-    const { thread, message, token } = await createThread({ name: body.name, email: body.email, text: body.message });
+    const { thread, message, token } = await createThread({ name: body.name, email: body.email, text: body.message, topic: body.topic });
     res.status(201).json({ threadId: String(thread._id), token, message: serializeMessage(message), online: isStaffOnline() });
   });
 
@@ -70,8 +72,8 @@ export function publicChatRouter(): Router {
 
   router.post('/:id/messages', rateLimit({ windowMs: 10 * 60 * 1000, limit: 60, standardHeaders: true, legacyHeaders: false }), async (req, res) => {
     const thread = await visitorThread(req);
-    const body = z.object({ text }).parse(req.body);
-    const sent = await visitorSend(String(thread._id), body.text);
+    const body = z.object({ text, topic: z.enum(CHAT_TOPICS).optional() }).parse(req.body);
+    const sent = await visitorSend(String(thread._id), body.text, body.topic);
     res.status(201).json({ message: serializeMessage(sent.message), online: isStaffOnline() });
   });
 
@@ -105,6 +107,8 @@ export function adminChatRouter(env: Env): Router {
     const status = typeof req.query.status === 'string' ? req.query.status : 'all';
     const filter: Record<string, unknown> = {};
     if (status === 'open' || status === 'closed') filter.status = status;
+    const topic = CHAT_TOPICS.find((t) => t === req.query.topic);
+    if (topic) filter.topic = topic;
     const q = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 80) : '';
     if (q) {
       const rx = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');

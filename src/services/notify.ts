@@ -7,11 +7,11 @@ import type { ResourceSpec, Role } from '../resources/types.js';
 
 /** What can raise a notification. The key is stored; the label is what staff see in their settings. */
 export const NOTIF_KINDS = {
-  chat: 'Live chat messages',
-  booking: 'Shoutout bookings',
-  order: 'Store orders',
-  request: 'Contact messages & submissions',
-  signup: 'New subscribers',
+  chat: 'Chat messages & questions',
+  booking: 'Booking & ticket requests',
+  order: 'Order requests',
+  request: 'Account help & business enquiries',
+  signup: 'Memberships & sign-ups',
   comment: 'New comments',
   account: 'Staff accounts',
   activity: 'Team activity (edits, publishes, sign-ins)',
@@ -164,9 +164,9 @@ export const emitNotifyRefresh = (): void => {
   io?.to(ALL_STAFF.map((r) => `role:${r}`)).emit('notify:refresh');
 };
 
-/** Mark everything in one group as dealt with for everyone (the chat was read or answered). */
-export async function resolveGroup(group: string): Promise<void> {
-  await Notification.updateMany({ group, resolved: { $ne: true } }, { $set: { resolved: true } });
+/** Mark every alert about one chat as dealt with for everyone (it was read or answered). */
+export async function resolveChat(threadId: string): Promise<void> {
+  await Notification.updateMany({ entity: 'chatThread', entityId: threadId, resolved: { $ne: true } }, { $set: { resolved: true } });
   emitNotifyRefresh();
 }
 
@@ -234,7 +234,7 @@ export function notifySubmission(spec: ResourceSpec, doc: Record<string, any>): 
     case 'liveSubscriber':
       return void notify({ ...base, kind: 'signup', title: 'New live subscriber', body: doc.email });
     case 'shoutoutOrder':
-      return void notify({ ...base, kind: 'booking', title: 'New shoutout booking', body: [`For ${doc.recipient}`, doc.occasion, doc.price ? `$${doc.price}` : ''].filter(Boolean).join(' · ') });
+      return void notify({ ...base, kind: 'booking', title: 'New shoutout booking', body: [`For ${doc.recipient}`, doc.occasion, doc.price ? `$${(doc.price / 100).toFixed(2)}` : ''].filter(Boolean).join(' · ') });
     case 'comment':
       return void notify({ ...base, kind: 'comment', title: `New comment from ${doc.author}`, body: doc.text });
     default:
@@ -250,21 +250,36 @@ export function notifyOrder(spec: ResourceSpec, order: { id: string; number: str
     entity: 'order',
     entityId: order.id,
     title: `New order ${order.number}`,
-    body: `${order.buyerName || order.buyerEmail || 'A guest'} · ${order.items} item${order.items === 1 ? '' : 's'} · $${order.total.toFixed(2)}`,
+    body: `${order.buyerName || order.buyerEmail || 'A guest'} · ${order.items} item${order.items === 1 ? '' : 's'} · $${(order.total / 100).toFixed(2)}`,
   });
 }
 
-/** A new live-chat conversation or another message in one; the unread messages from one visitor fold into a single entry. */
-export function notifyChat(thread: { id: string; name: string }, text: string, roles: Role[], first: boolean): void {
+/** How each kind of customer request is announced. Anything else is an ordinary chat message. */
+const TOPIC_ALERT: Record<string, { kind: NotifKind; label: string }> = {
+  order: { kind: 'order', label: 'New order request' },
+  booking: { kind: 'booking', label: 'New booking request' },
+  tickets: { kind: 'booking', label: 'New ticket request' },
+  membership: { kind: 'signup', label: 'New membership request' },
+  updates: { kind: 'signup', label: 'New alert sign-up' },
+  account: { kind: 'request', label: 'Account help needed' },
+  business: { kind: 'request', label: 'New business enquiry' },
+};
+
+/**
+ * A message from a customer. Requests (order, booking…) are announced as such; follow-up messages from the same chat
+ * fold into a single entry.
+ */
+export function notifyChat(thread: { id: string; name: string }, text: string, roles: Role[], first: boolean, topic?: string): void {
+  const alert = topic ? TOPIC_ALERT[topic] : undefined;
   void notify({
-    kind: 'chat',
+    kind: alert?.kind ?? 'chat',
     roles,
     url: `/sharp/chat/${thread.id}`,
     entity: 'chatThread',
     entityId: thread.id,
-    group: `chat:${thread.id}`,
-    title: first ? `New chat from ${thread.name}` : `${thread.name} sent a message`,
-    countTitle: (n) => `${thread.name} · ${n} new messages`,
+    group: alert ? `chat:${thread.id}:${alert.kind}` : `chat:${thread.id}`,
+    title: alert ? `${alert.label} from ${thread.name}` : first ? `New chat from ${thread.name}` : `${thread.name} sent a message`,
+    countTitle: (count) => `${thread.name} · ${count} new ${alert ? 'requests' : 'messages'}`,
     body: text,
   });
 }

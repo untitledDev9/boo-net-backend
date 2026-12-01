@@ -153,6 +153,8 @@ export interface ChatThreadDoc {
   name: string;
   email: string;
   status: 'open' | 'closed';
+  /** What the customer last asked for (order, booking, membership…), set by the button that opened the chat. */
+  topic: string;
   /** SHA-256 of the secret the visitor's browser holds; never returned by the API. */
   tokenHash: string;
   lastMessageAt: Date;
@@ -169,6 +171,7 @@ export const ChatThread = model<ChatThreadDoc>(
       name: { type: String, required: true, trim: true, maxlength: 80 },
       email: { type: String, required: true, trim: true, lowercase: true, maxlength: 200 },
       status: { type: String, enum: ['open', 'closed'], default: 'open', index: true },
+      topic: { type: String, default: 'general', index: true },
       tokenHash: { type: String, required: true, select: false },
       lastMessageAt: { type: Date, default: Date.now, index: true },
       lastMessageText: { type: String, default: '' },
@@ -234,7 +237,7 @@ const notificationSchema = new Schema(
     entityId: String,
     readBy: [{ type: ObjectId, ref: 'user' }],
     resolved: { type: Boolean, default: false },
-    touchedAt: { type: Date, default: Date.now, index: true },
+    touchedAt: { type: Date, default: Date.now }, // indexed below, with expiry
   },
   { timestamps: true },
 );

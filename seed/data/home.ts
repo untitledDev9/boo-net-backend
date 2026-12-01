@@ -10,7 +10,7 @@ export const PILLARS: Pillar[] = [
   { kicker: 'Going Live', title: 'Live Stream', description: 'Real-time streams, catalog battles, and premieres.', to: '/live', image: unsplash('1514525253161-7a46d19cd819') },
   { kicker: 'Badazz Radio', title: 'Radio', description: 'All the classic hits, new songs, and everything in between — plus talk shows. Free to subscribers.', to: '/radio', image: unsplash('1478737270239-2f02b77fc618') },
   { kicker: 'The Vault Store', title: 'Shop', description: 'Apparel, limited drops, collectibles, and artist merch.', to: '/shop', image: unsplash('1441986300917-64674bd600d8') },
-  { kicker: 'The Library', title: 'Books', description: 'Paperbacks, eBooks, and audiobooks — sold and fulfilled through Amazon KDP.', to: '/books', image: unsplash('1497633762265-9d179a990aa6') },
+  { kicker: 'The Library', title: 'Books', description: 'Paperbacks, eBooks, and audiobooks — order through our team.', to: '/books', image: unsplash('1497633762265-9d179a990aa6') },
   { kicker: 'The Family', title: 'Community', description: 'Feed, posts, polls, and the Boosie faithful.', to: '/community', sprite: { src: SPRITE, x: 50, y: 50 } },
   { kicker: 'On The Road', title: 'Events', description: 'Every show, appearance, and live stream — one network calendar.', to: '/events', image: unsplash('1505236858219-8359eb29e329') },
 ];
@@ -18,24 +18,24 @@ export const PILLARS: Pillar[] = [
 const LOT = (hash: string, lot: string) => img(`${hash}_LOT_${lot}_PHOTO_1.jpg`);
 
 export const CLOSET_ITEMS: ClosetItem[] = [
-  { id: '6abc846dd2beffc9bb298272', title: 'Louis Vuitton LV Trainer — White/Blue/Turquoise', image: LOT('fb055d36e', '034'), status: 'LIVE', startingAt: 515, bids: 0, endsInSeconds: 4 * 86400 + 16 * 3600 + 14 * 60 + 1 },
-  { id: '6abc846dd2beffc9bb298258', title: 'Dolce & Gabbana Portofino — Graffiti', image: LOT('f10e16ec9', '008'), status: 'LIVE', startingAt: 176, bids: 0, endsInSeconds: 4 * 86400 + 16 * 3600 + 14 * 60 + 1 },
-  { id: '6abc846dd2beffc9bb298251', title: 'Designer Orange/Black/Red Chunky Sneaker', image: LOT('398ce8267', '001'), status: 'LIVE', startingAt: 318, bids: 0, endsInSeconds: 4 * 86400 + 16 * 3600 + 14 * 60 + 1 },
-  { id: '6abc846dd2beffc9bb298273', title: 'Giuseppe Zanotti Low-Top — White/Pink/Yellow', image: LOT('4d6d81db2', '038'), status: 'UPCOMING', startingAt: 234, bids: 0 },
-  { id: '6abc846dd2beffc9bb298275', title: 'Casablanca Atlantis — White/Red', image: LOT('f37d34277', '037'), status: 'UPCOMING', startingAt: 134, bids: 0 },
-  { id: '6abc846dd2beffc9bb298274', title: 'Versace Odissea — Bright Yellow', image: LOT('eea995d26', '036'), status: 'UPCOMING', startingAt: 318, bids: 0 },
-  { id: '6abc846dd2beffc9bb298276', title: 'Amiri Newport Sneaker — White/Burgundy', image: LOT('efed512a9', '035'), status: 'UPCOMING', startingAt: 318, bids: 0 },
-  { id: '6abc846dd2beffc9bb298271', title: 'Givenchy Glide — Red Technical', image: LOT('02614c7dd', '033'), status: 'UPCOMING', startingAt: 234, bids: 0 },
+  { id: '6abc846dd2beffc9bb298272', title: 'Louis Vuitton LV Trainer — White/Blue/Turquoise', image: LOT('fb055d36e', '034'), status: 'LIVE', startingAt: 463.50, bids: 0, endsInSeconds: 4 * 86400 + 16 * 3600 + 14 * 60 + 1 },
+  { id: '6abc846dd2beffc9bb298258', title: 'Dolce & Gabbana Portofino — Graffiti', image: LOT('f10e16ec9', '008'), status: 'LIVE', startingAt: 158.40, bids: 0, endsInSeconds: 4 * 86400 + 16 * 3600 + 14 * 60 + 1 },
+  { id: '6abc846dd2beffc9bb298251', title: 'Designer Orange/Black/Red Chunky Sneaker', image: LOT('398ce8267', '001'), status: 'LIVE', startingAt: 286.20, bids: 0, endsInSeconds: 4 * 86400 + 16 * 3600 + 14 * 60 + 1 },
+  { id: '6abc846dd2beffc9bb298273', title: 'Giuseppe Zanotti Low-Top — White/Pink/Yellow', image: LOT('4d6d81db2', '038'), status: 'UPCOMING', startingAt: 210.60, bids: 0 },
+  { id: '6abc846dd2beffc9bb298275', title: 'Casablanca Atlantis — White/Red', image: LOT('f37d34277', '037'), status: 'UPCOMING', startingAt: 120.60, bids: 0 },
+  { id: '6abc846dd2beffc9bb298274', title: 'Versace Odissea — Bright Yellow', image: LOT('eea995d26', '036'), status: 'UPCOMING', startingAt: 286.20, bids: 0 },
+  { id: '6abc846dd2beffc9bb298276', title: 'Amiri Newport Sneaker — White/Burgundy', image: LOT('efed512a9', '035'), status: 'UPCOMING', startingAt: 286.20, bids: 0 },
+  { id: '6abc846dd2beffc9bb298271', title: 'Givenchy Glide — Red Technical', image: LOT('02614c7dd', '033'), status: 'UPCOMING', startingAt: 210.60, bids: 0 },
 ];
 
 export const FEATURED_ITEMS: FeaturedItem[] = [
   { title: 'Birthday X — Official Trailer', subtitle: 'trailer', image: img('1b2d61bac_birthday-x-poster.png'), to: '/watch/birthday-x-trailer', badge: 'WATCH', price: 'FREE' },
   { title: 'Boosie After Dark', subtitle: 'Boosie Badazz', image: img('5bf372d0f_image.png'), to: '/live/6acd451a946ef9d4933b4a60', badge: 'LIVE', price: 'FREE' },
   { title: 'Hotboxin Ep. 2', subtitle: 'interview', image: img('8f94fe5e2_thumbnail.jpg'), to: '/watch/hotboxin-ep-2-y0dl', badge: 'WATCH', price: 'FREE' },
-  { title: 'No Country for Old Crooks', subtitle: 'movie', image: img('7e7a25395_ncfocposter.webp'), to: '/watch/no-country-for-old-crooks', badge: 'WATCH', price: 19.99 },
-  { title: 'Easy Town 4', subtitle: 'movie', image: img('90f092976_EasyTown4OfficialArtworkPoster1.webp'), to: '/watch/easy-town-4', badge: 'WATCH', price: 9.99 },
-  { title: 'Heartless', subtitle: 'movie', image: img('2f7e659f2_heartless.webp'), to: '/watch/heartless', badge: 'WATCH', price: 14.99 },
-  { title: 'New Raq City', subtitle: 'movie', image: img('86ac0a8a9_raqcity.webp'), to: '/watch/new-raq-city', badge: 'WATCH', price: 14.99 },
+  { title: 'No Country for Old Crooks', subtitle: 'movie', image: img('7e7a25395_ncfocposter.webp'), to: '/watch/no-country-for-old-crooks', badge: 'WATCH', price: 17.99 },
+  { title: 'Easy Town 4', subtitle: 'movie', image: img('90f092976_EasyTown4OfficialArtworkPoster1.webp'), to: '/watch/easy-town-4', badge: 'WATCH', price: 8.99 },
+  { title: 'Heartless', subtitle: 'movie', image: img('2f7e659f2_heartless.webp'), to: '/watch/heartless', badge: 'WATCH', price: 13.49 },
+  { title: 'New Raq City', subtitle: 'movie', image: img('86ac0a8a9_raqcity.webp'), to: '/watch/new-raq-city', badge: 'WATCH', price: 13.49 },
 ];
 
 export const CULTURE_ARTICLES: Article[] = [

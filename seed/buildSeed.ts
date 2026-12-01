@@ -38,14 +38,14 @@ export function buildSeed(now: Date = new Date()): Record<string, Doc[]> {
     ['listen.hero.kicker', 'The Vault', 'Listen'], ['listen.hero.title', 'Listen', 'Listen'],
     ['listen.hero.description', 'Every track in the Boosie catalog — the soundtrack of the culture. Build your own album from the singles you love.', 'Listen'],
     ['listen.buildAlbum.kicker', 'New · The Vault', 'Listen'], ['listen.buildAlbum.heading', 'Build Your Own Album', 'Listen'],
-    ['listen.buildAlbum.body', 'Why buy a whole album when you only want the hits? Pick the songs you want at 99¢ each and build your own custom Boosie album.', 'Listen'],
-    ['listen.buildAlbum.cta', 'START BUILDING', 'Listen'], ['listen.singles.heading', 'Singles · 99¢', 'Listen'],
+    ['listen.buildAlbum.body', 'Why buy a whole album when you only want the hits? Pick the songs you want at 89¢ each and build your own custom Boosie album.', 'Listen'],
+    ['listen.buildAlbum.cta', 'START BUILDING', 'Listen'], ['listen.singles.heading', 'Singles · 89¢', 'Listen'],
     ['radio.hero.kicker', 'Badazz Radio', 'Radio'], ['radio.hero.title', 'Radio', 'Radio'],
     ['radio.hero.description', '24/7 curated stations and hosted shows streaming free across the network — listeners tune in free, artists push their best songs into rotation.', 'Radio'],
     ['radio.rotation.heading', 'In Rotation', 'Radio'], ['radio.schedule.heading', 'Weekly Schedule', 'Radio'],
     ['radio.schedule.emptyTitle', 'No Shows Scheduled', 'Radio'], ['radio.schedule.emptyText', 'The Badazz Radio lineup is being booked.', 'Radio'],
     ['books.hero.kicker', 'The Library', 'Books'], ['books.hero.title', 'Books', 'Books'],
-    ['books.hero.description', 'Paperbacks, eBooks, and audiobooks from the Boosie catalog — published and fulfilled through Amazon KDP.', 'Books'],
+    ['books.hero.description', 'Paperbacks, eBooks, and audiobooks from the Boosie catalog — Message us to order.', 'Books'],
     ['books.empty.title', 'The Library Is Loading', 'Books'], ['books.empty.text', 'New titles are being added to the catalog.', 'Books'],
     ['live.hero.kicker', 'Going Live', 'Live'], ['live.hero.title', 'Live Stream', 'Live'],
     ['live.hero.description', 'Real-time streams, catalog battles, and premieres — straight from the network.', 'Live'],
@@ -57,14 +57,14 @@ export function buildSeed(now: Date = new Date()): Record<string, Doc[]> {
     ['shopper.hero.description', 'Everything here is for sale. No membership, no freebies — just the vault.', 'Shopper'],
     ['tv.title', 'BoosieTV', 'TV'], ['tv.description', 'The streaming home of Boosie Badazz. Movies, documentaries, concerts, interviews and originals. Titles appear here once the catalog is published.', 'TV'],
     ['join.hero.kicker', 'Membership', 'Join'], ['join.hero.title', 'Join The Network', 'Join'],
-    ['join.hero.description', "Pick your lane and pay — then set your password and you're in the moment your payment goes through. No invite emails, no waiting.", 'Join'],
+    ['join.hero.description', "Pick your lane, then message our team. They\u2019ll arrange payment and set up your access.", 'Join'],
     ['tv.title', 'BoosieTV', 'TV'], ['tv.description', 'The streaming home of Boosie Badazz. Movies, documentaries, concerts, interviews and originals. Titles appear here once the catalog is published.', 'TV'],
     ['legal.hero.kicker', 'Legal Center', 'Legal'], ['legal.hero.title', 'Policies & Legal', 'Legal'],
     ['legal.hero.description', 'The rules of the road for the Boosie Network — for fans, creators, advertisers, vendors and partners. All policies below are effective {date}.', 'Legal'],
     ['legal.footer', '© Boosie Network. Policies effective {date}.', 'Legal'],
     ['tour.events.kicker', 'Boosie Events', 'Tour'], ['tour.events.title', 'All Events', 'Tour'],
-    ['tour.events.description', 'Every show and appearance — tickets via BoosieEvents. You stay right here.', 'Tour'],
-    ['tour.empty.title', 'No Events Listed Yet', 'Tour'], ['tour.empty.text', 'New shows drop here the moment they go live on BoosieEvents.', 'Tour'],
+    ['tour.events.description', 'Every show and appearance. Message us for tickets.', 'Tour'],
+    ['tour.empty.title', 'No Events Listed Yet', 'Tour'], ['tour.empty.text', 'New shows drop here first.', 'Tour'],
     ['tour.route.kicker', 'The Route', 'Tour'], ['tour.route.title', 'Verified Tour Dates', 'Tour'],
     ['cart.empty.title', 'Cart Is Empty', 'Cart'], ['cart.empty.text', 'Browse the vault store and add some heat.', 'Cart'],
     ['home.pillars.kicker', 'The Network', 'Home'], ['home.pillars.title', 'Eight Pillars. One Empire.', 'Home'],
@@ -110,7 +110,7 @@ export function buildSeed(now: Date = new Date()): Record<string, Doc[]> {
     { key: 'home.moreThanBoosie', kicker: 'More Than Boosie', heading: "The Culture's New Home", body: 'Come for the catalog — stay for the culture. Breaking news, the newest dopest songs, the artists breaking next, and every pillar of the movement, all under one roof and streamed through Badazz Radio.' },
     { key: 'home.insideNetwork', kicker: 'More To Explore', heading: 'Inside The Network', body: 'One destination for the news, the music, the artists and everything else — not just a Boosie fan page. Unlock the whole thing with a membership.' },
     { key: 'home.batonRouge', kicker: 'Baton Rouge Legend', heading: 'Built Different. Owned Outright.', body: 'No label. No middleman. No handouts. Boosie Badazz built his name from the ground up — and the Network is where the whole thing lives. Every stream, every drop, every dollar routes straight back to the culture.', cta1Label: 'CLAIM YOUR SPOT', cta1To: '/join', cta2Label: 'HEAR THE CATALOG', cta2To: '/listen', image: M(img('08d4dbae5_boostar.jpeg'), 'Boosie Badazz') },
-    { key: 'home.tiers', kicker: 'Choose Your Lane', heading: 'Membership Tiers', body: 'What each subscription unlocks. Pick a tier and hit Join — checkout takes a minute, then we email your sign-in invite to open the full Network. Just here to shop? Create a shopper account instead.', image: M(img('251ed9e01_boocup.jpeg'), 'Boosie Badazz') },
+    { key: 'home.tiers', kicker: 'Choose Your Lane', heading: 'Membership Tiers', body: 'What each membership unlocks. Pick a tier, hit Join, and our team sets you up in the chat. Just here to shop? Ask us for a shopper account.', image: M(img('251ed9e01_boocup.jpeg'), 'Boosie Badazz') },
     { key: 'home.howAccess', heading: 'How Access Works', cta1Label: 'JOIN — PICK YOUR PLAN', cta1To: '/join' },
     { key: 'home.workWithUs', kicker: 'An Economy, Not Just Content', heading: 'Want To Work With The Network?', body: "Boosie Network isn't just something people consume — it's an economy people participate in. Bring a deal, book a show, pitch a film, advertise a brand, join the crew.", cta1Label: 'WORK WITH US', cta1To: '/work-with-us' },
     { key: 'home.joinFamily', heading: 'Join The Family', body: "Sign in to stream, shop, go live, and build with the culture's new home.", cta1Label: 'VIEW MEMBERSHIP PLANS', cta1To: '/join', cta2Label: 'SIGN IN', cta2To: '/login' },
@@ -118,8 +118,8 @@ export function buildSeed(now: Date = new Date()): Record<string, Doc[]> {
 
   out.promotion = withOrder([
     { type: 'strip', slot: 'freeTrial', heading: 'GET YOUR FIRST 30 DAYS FREE', ctaTo: '/join', icon: 'gift' },
-    { type: 'banner', slot: 'insiderTrial', kicker: 'First 30 Days Free', heading: 'Try The Insider Tier Free', body: 'Put a card on file and get a full month of Insider access — early drops, members-only posts, Badazz Radio, and exclusive livestream chat badges — on the house. Your first charge happens automatically on day 31. Cancel anytime before then and pay nothing.', ctaLabel: 'CLAIM 30 DAYS FREE', ctaTo: '/join', icon: 'gift' },
-    { type: 'banner', slot: 'moviesIncluded', kicker: 'The Family Tier · $9.99/mo', heading: 'Movies Included', body: 'The Family tier comes with full BoosieTV on demand — every movie, series, documentary, and Boosie exclusive, streamed straight to you. Plus direct messages to Boosie, exclusive drops, gold Family badges in live streams, and early ticket access.', ctaLabel: 'JOIN THE FAMILY', ctaTo: '/join', icon: 'tv', image: M(unsplash('1489599849927-2ee91cede3ba')) },
+    { type: 'banner', slot: 'insiderTrial', kicker: 'First 30 Days Free', heading: 'Try The Insider Tier Free', body: 'Get a full month of Insider access — early drops, members-only posts, Badazz Radio, and exclusive livestream chat badges — on the house. Message our team to claim it.', ctaLabel: 'CLAIM 30 DAYS FREE', ctaTo: '/join', icon: 'gift' },
+    { type: 'banner', slot: 'moviesIncluded', kicker: 'The Family Tier · $8.99/mo', heading: 'Movies Included', body: 'The Family tier comes with full BoosieTV on demand — every movie, series, documentary, and Boosie exclusive, streamed straight to you. Plus direct messages to Boosie, exclusive drops, gold Family badges in live streams, and early ticket access.', ctaLabel: 'JOIN THE FAMILY', ctaTo: '/join', icon: 'tv', image: M(unsplash('1489599849927-2ee91cede3ba')) },
   ]);
 
   const cards = (group: string, items: { icon: string; title: string; text: string; to?: string; stepNumber?: string }[]) => items.map((c) => ({ group, ...c }));
@@ -142,8 +142,8 @@ export function buildSeed(now: Date = new Date()): Record<string, Doc[]> {
     ]),
     ...cards('howAccess', [
       { icon: 'check', stepNumber: '01', title: 'PICK YOUR LANE', text: 'Fan or creator — choose the subscription that fits.' },
-      { icon: 'check', stepNumber: '02', title: 'GET ACTIVATED', text: "Boosie's team sets up your membership & sends an email invite." },
-      { icon: 'check', stepNumber: '03', title: 'SIGN IN & ENTER', text: 'Use the email you were invited with to unlock the full Network.' },
+      { icon: 'check', stepNumber: '02', title: 'GET ACTIVATED', text: "Our team arranges payment with you in the chat and sets up your membership." },
+      { icon: 'check', stepNumber: '03', title: 'SIGN IN & ENTER', text: 'Our team sends your access details so you can unlock the full Network.' },
     ]),
     ...cards('workLane', [
       { icon: ICON.megaphone!, title: 'DO BUSINESS', text: 'Advertising • Sponsorships • Partnerships • Licensing' },
@@ -163,8 +163,8 @@ export function buildSeed(now: Date = new Date()): Record<string, Doc[]> {
   // ───────── Videos ─────────
   const KIND: Record<string, string> = { FILM: 'film', SERIES: 'series', VLOG: 'vlog', VIDEO: 'video', INTERVIEW: 'interview', DOCUMENTARY: 'documentary' };
   const ACCESS: Record<string, string> = { FREE: 'free', OWN: 'own', MEMBERS: 'members' };
-  const PRICES: Record<string, number> = { 'Birthday X': 24.99, 'No Country for Old Crooks': 19.99, 'Easy Town 4': 9.99, Heartless: 14.99, 'New Raq City': 14.99, "Boosie's CM/NL Tour Vlog — Atlanta": 1.99, "Boosie's CM/NL Tour Vlog — Baton Rouge": 1.99 };
-  const NEW_THIS_WEEK_RENT: Record<string, number> = { "Boosie's CM/NL Tour Vlog — Atlanta": 1.99, "Boosie's CM/NL Tour Vlog — Baton Rouge": 1.99, 'Sexy on Wheels — EP 9': 1.99, 'Sexy on Wheels — EP 8': 1.99, 'Sexy on Wheels — EP 7': 1.99 };
+  const PRICES: Record<string, number> = { 'Birthday X': 22.49, 'No Country for Old Crooks': 17.99, 'Easy Town 4': 8.99, Heartless: 13.49, 'New Raq City': 13.49, "Boosie's CM/NL Tour Vlog — Atlanta": 1.79, "Boosie's CM/NL Tour Vlog — Baton Rouge": 1.79 };
+  const NEW_THIS_WEEK_RENT: Record<string, number> = { "Boosie's CM/NL Tour Vlog — Atlanta": 1.79, "Boosie's CM/NL Tour Vlog — Baton Rouge": 1.79, 'Sexy on Wheels — EP 9': 1.79, 'Sexy on Wheels — EP 8': 1.79, 'Sexy on Wheels — EP 7': 1.79 };
   const featured = new Map(FEATURED_ITEMS.filter((f) => f.badge === 'WATCH').map((f, i) => [f.title, FEATURED_ITEMS.indexOf(f) * 10]));
   const justDropped = new Set(['Birthday X', "Boosie's CM/NL Tour Vlog — Atlanta", "Boosie's CM/NL Tour Vlog — Baton Rouge", 'Sexy on Wheels — EP 9', 'Sexy on Wheels — EP 8', 'Sexy on Wheels — EP 7']);
   out.video = withOrder(
@@ -187,7 +187,7 @@ export function buildSeed(now: Date = new Date()): Record<string, Doc[]> {
           year: BIRTHDAY_X.year, runtimeMinutes: BIRTHDAY_X.runtimeMinutes, rating: BIRTHDAY_X.rating, genre: BIRTHDAY_X.genre, synopsis: BIRTHDAY_X.description,
           director: BIRTHDAY_X.director, presentedBy: BIRTHDAY_X.presentedBy, starring: [...BIRTHDAY_X.starring],
           cast: BIRTHDAY_X.cast.map((c) => ({ role: c.role, actor: c.actor })), crew: BIRTHDAY_X.crew.map((c) => ({ role: c.role, name: c.name })),
-          rentPrice: cents(9.99), memberPrice: cents(19.99), comingSoon: false, trailer: R('video', { title: 'Birthday X — Official Trailer' }),
+          rentPrice: cents(8.99), memberPrice: cents(17.99), comingSoon: false, trailer: R('video', { title: 'Birthday X — Official Trailer' }),
         });
       }
       return doc;
@@ -200,12 +200,12 @@ export function buildSeed(now: Date = new Date()): Record<string, Doc[]> {
       description: 'The premiere is here. Own it outright and it stays in your library forever, or rent it for 48 hours and press play tonight. Streaming exclusively on Boosie Network.',
       poster: M(img('1b2d61bac_birthday-x-poster.png'), 'Birthday X'), backdrop: M(img('1b2d61bac_birthday-x-poster.png')),
       tiers: [
-        { label: 'MEMBERS', price: cents(19.99), note: 'Buy & keep forever', highlight: true },
-        { label: 'EVERYONE', price: cents(24.99), note: 'Buy & keep forever', highlight: false },
-        { label: 'RENTAL', price: cents(9.99), note: '48 hours of playback', highlight: false },
+        { label: 'MEMBERS', price: cents(17.99), note: 'Buy & keep forever', highlight: true },
+        { label: 'EVERYONE', price: cents(22.49), note: 'Buy & keep forever', highlight: false },
+        { label: 'RENTAL', price: cents(8.99), note: '48 hours of playback', highlight: false },
       ],
-      ctaLabel: 'OWN IT', ctaPrice: cents(24.99), trailerLabel: 'WATCH THE TRAILER', trailerTo: '/watch/birthday-x-trailer',
-      priceNote: 'Members pay $19.99 and can also rent · join to save $5.00', isActive: true,
+      ctaLabel: 'OWN IT', ctaPrice: cents(22.49), trailerLabel: 'WATCH THE TRAILER', trailerTo: '/watch/birthday-x-trailer',
+      priceNote: 'Members pay $17.99 and can also rent · join to save $4.50', isActive: true,
     },
   ]);
 
@@ -257,8 +257,8 @@ export function buildSeed(now: Date = new Date()): Record<string, Doc[]> {
 
   // ───────── Membership ─────────
   out.membershipPlan = withOrder([
-    { name: 'Insider', monthlyPrice: cents(4.99), tagline: 'First look at everything Boosie drops.', perks: ['Early access to new music & videos', 'Members-only Community posts', 'Insider news & exclusives', 'Full 24/7 Badazz Radio stream', 'Exclusive livestream chat badges'], freeTrialDays: 30, popular: false, icon: 'star', audienceLabel: 'FAN' },
-    { name: 'The Family', monthlyPrice: cents(9.99), tagline: 'Join the family — closer to Boosie, bigger perks, real access.', highlight: 'MOVIES INCLUDED — FULL BOOSIETV ON DEMAND', perks: ['Everything in Insider', 'Movies included — full BoosieTV on demand', 'Send direct messages to Boosie', 'Exclusive content & drops you can’t get anywhere else', 'Exclusive Family-only merch', 'Bigger Vault Store discounts', 'Special gold FAMILY badge in live streams', 'Early concert & event ticket access'], freeTrialDays: 0, popular: true, icon: 'crown', audienceLabel: 'FAN' },
+    { name: 'Insider', monthlyPrice: cents(4.49), tagline: 'First look at everything Boosie drops.', perks: ['Early access to new music & videos', 'Members-only Community posts', 'Insider news & exclusives', 'Full 24/7 Badazz Radio stream', 'Exclusive livestream chat badges'], freeTrialDays: 30, popular: false, icon: 'star', audienceLabel: 'FAN' },
+    { name: 'The Family', monthlyPrice: cents(8.99), tagline: 'Join the family — closer to Boosie, bigger perks, real access.', highlight: 'MOVIES INCLUDED — FULL BOOSIETV ON DEMAND', perks: ['Everything in Insider', 'Movies included — full BoosieTV on demand', 'Send direct messages to Boosie', 'Exclusive content & drops you can’t get anywhere else', 'Exclusive Family-only merch', 'Bigger Vault Store discounts', 'Special gold FAMILY badge in live streams', 'Early concert & event ticket access'], freeTrialDays: 0, popular: true, icon: 'crown', audienceLabel: 'FAN' },
   ]);
 
   // ───────── Work with us ─────────

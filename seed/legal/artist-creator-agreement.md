@@ -20,11 +20,11 @@ If you do not agree, you may not participate in Creator monetization or use Crea
 
 Current Creator plans are:
 
-**Artist — $19.99/month**
+**Artist — $17.99/month**
 
-**Artist Pro — $49.99/month**
+**Artist Pro — $44.99/month**
 
-**Badazz Radio Add-On — $4.99/month**, where offered.
+**Badazz Radio Add-On — $4.49/month**, where offered.
 
 Available features, eligibility requirements, and pricing may change prospectively upon appropriate notice.
 
@@ -175,7 +175,7 @@ Campaign costs, agency fees, refunds, credits, make-goods, taxes, fraud adjustme
 
 ## 11. TICKETS AND EVENTS
 
-Where Boosie Network's ticketing ecosystem is used for eligible Creator events, the current Boosie Network Platform fee is **$4.99 per ticket** where applicable.
+Where Boosie Network's ticketing ecosystem is used for eligible Creator events, the current Boosie Network Platform fee is **$4.49 per ticket** where applicable.
 
 Venue charges, promoter settlements, artist guarantees, taxes, refunds, processor charges, cancellations, event liabilities, and other event-specific economics may be governed by separate terms.
 

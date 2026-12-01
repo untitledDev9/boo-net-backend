@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import type { Env } from '../config/env.js';
-import { AuditLog, User, modelOf } from '../db/models.js';
+import { AuditLog, ChatThread, User, modelOf } from '../db/models.js';
 import { originGuard, requireAuth, requireRole } from '../middleware/auth.js';
 import { HttpError } from '../middleware/errors.js';
 import { signChatSocketToken } from '../realtime.js';
@@ -77,6 +77,8 @@ export function adminRouter(env: Env, storage: MediaStorage): Router {
           return { key: r.key, path: r.path, label: r.label, waiting: await modelOf(r.key).countDocuments({ [field]: value }) };
         }),
     );
+    // Customer requests arrive through the chat, so unanswered chats come first.
+    if (CHAT_ROLES.includes(role)) inbox.unshift({ key: 'chat', path: 'chat', label: 'Customer chats', waiting: await ChatThread.countDocuments({ unreadStaff: { $gt: 0 } }) });
     const next = await modelOf('tourDate').findOne({ status: 'published', phase: 'upcoming', date: { $gte: new Date() } }).sort({ date: 1 }).lean();
     const recent = ['superadmin', 'admin'].includes(role) ? await AuditLog.find().sort({ at: -1 }).limit(10).lean() : [];
     res.json({

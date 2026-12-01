@@ -355,8 +355,8 @@ describe('seed content', () => {
     const b = seed.video!.find((v) => v.title === 'Birthday X')!;
     expect(b.cast).toHaveLength(12);
     expect(b.crew).toHaveLength(5);
-    expect(b.price).toBe(2499);
-    expect(b.rentPrice).toBe(999);
+    expect(b.price).toBe(2249);
+    expect(b.rentPrice).toBe(899);
     expect(b.trailer.$ref).toBe('video');
     expect(seed.comment).toHaveLength(2);
   });

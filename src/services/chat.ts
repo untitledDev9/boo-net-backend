@@ -3,10 +3,14 @@ import type { Server } from 'socket.io';
 import { ChatMessage, ChatThread } from '../db/models.js';
 import { HttpError } from '../middleware/errors.js';
 import type { Role } from '../resources/types.js';
-import { notifyChat, resolveGroup } from './notify.js';
+import { notifyChat, resolveChat } from './notify.js';
 
 /** Staff roles that can read and answer chats (same people who see the other inboxes). */
 export const CHAT_ROLES: Role[] = ['superadmin', 'admin', 'support'];
+
+/** Why someone is writing. Every buy, book, join and help button on the site opens the chat with one of these. */
+export const CHAT_TOPICS = ['general', 'order', 'booking', 'tickets', 'membership', 'updates', 'account', 'business'] as const;
+export type ChatTopic = (typeof CHAT_TOPICS)[number];
 
 let io: Server | null = null;
 export const setIo = (server: Server): void => {
@@ -32,6 +36,7 @@ export const serializeThread = (t: any) => ({
   name: t.name,
   email: t.email,
   status: t.status,
+  topic: (t.topic ?? 'general') as ChatTopic,
   lastMessageAt: t.lastMessageAt,
   lastMessageText: t.lastMessageText,
   unreadStaff: t.unreadStaff,
@@ -61,32 +66,34 @@ function emitThread(thread: any): void {
 }
 
 // ───────── Operations ─────────
-export async function createThread(input: { name: string; email: string; text: string }) {
+export async function createThread(input: { name: string; email: string; text: string; topic?: ChatTopic }) {
   const token = newToken();
   const thread = await ChatThread.create({
     name: input.name,
     email: input.email,
     tokenHash: hashToken(token),
+    topic: input.topic ?? 'general',
     lastMessageAt: new Date(),
     lastMessageText: preview(input.text),
     unreadStaff: 1,
   });
   const message = await ChatMessage.create({ thread: thread._id, from: 'visitor', text: input.text });
   emitMessage(thread, message);
-  notifyChat({ id: String(thread._id), name: thread.name }, input.text, CHAT_ROLES, true);
+  notifyChat({ id: String(thread._id), name: thread.name }, input.text, CHAT_ROLES, true, input.topic);
   return { thread, message, token };
 }
 
-export async function visitorSend(threadId: string, text: string) {
+/** `topic` is given when this message is a new request (the visitor pressed another buy or book button). */
+export async function visitorSend(threadId: string, text: string, topic?: ChatTopic) {
   const message = await ChatMessage.create({ thread: threadId, from: 'visitor', text });
   const thread = await ChatThread.findByIdAndUpdate(
     threadId,
-    { $inc: { unreadStaff: 1 }, $set: { lastMessageAt: new Date(), lastMessageText: preview(text), status: 'open' } },
+    { $inc: { unreadStaff: 1 }, $set: { lastMessageAt: new Date(), lastMessageText: preview(text), status: 'open', ...(topic ? { topic } : {}) } },
     { new: true },
   );
   if (!thread) throw new HttpError(404, 'Chat not found');
   emitMessage(thread, message);
-  notifyChat({ id: String(thread._id), name: thread.name }, text, CHAT_ROLES, false);
+  notifyChat({ id: String(thread._id), name: thread.name }, text, CHAT_ROLES, false, topic);
   return { thread, message };
 }
 
@@ -101,7 +108,7 @@ export async function staffSend(threadId: string, staffName: string, text: strin
     { new: true },
   );
   emitMessage(thread, message);
-  void resolveGroup(`chat:${threadId}`); // someone answered, so the "new message" alert is done for everyone
+  void resolveChat(threadId); // someone answered, so the alerts for this chat are done for everyone
   return { thread: thread!, message };
 }
 
@@ -109,7 +116,7 @@ export async function markReadByStaff(threadId: string) {
   const thread = await ChatThread.findByIdAndUpdate(threadId, { $set: { unreadStaff: 0 } }, { new: true });
   if (!thread) throw new HttpError(404, 'Chat not found');
   emitThread(thread);
-  void resolveGroup(`chat:${threadId}`);
+  void resolveChat(threadId);
   return thread;
 }
 

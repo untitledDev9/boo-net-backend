@@ -16,7 +16,7 @@ export const TALENT: Talent[] = [
     slug: 'boosie',
     name: 'Boosie Badazz',
     title: 'RAPPER / LEGEND',
-    from: 649,
+    from: 584.10,
     delivery: '7d',
     featured: true,
     available: true,

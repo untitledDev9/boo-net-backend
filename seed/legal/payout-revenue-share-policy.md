@@ -9,19 +9,19 @@ This Policy explains the revenue-share splits and operational payout practices f
 ## 2. Revenue Splits by Plan
 The revenue share applied to a given monetized transaction is the rate attached to the creator's **active paid plan** at the time of that transaction.
 
-## Artist Plan — $19.99 / month
+## Artist Plan — $17.99 / month
 - Music Revenue: 80% Creator / 20% Boosie Network
 - Advertising Revenue (network-sourced): 60% Creator / 40% Boosie Network
 - Advertising Revenue (creator-brought advertiser, accepted by Boosie Network): 70% Creator / 30% Boosie Network
 
-## Artist Pro Plan — $49.99 / month
+## Artist Pro Plan — $44.99 / month
 - Music Revenue: 85% Creator / 15% Boosie Network
 - Merchandise Revenue: 87.5% Creator / 12.5% Boosie Network
 - Advertising Revenue (network-sourced): 50% Creator / 50% Boosie Network
 - Advertising Revenue (creator-brought advertiser, accepted by Boosie Network): 70% Creator / 30% Boosie Network
 
 ## Radio Rotation (Add-on, Separate Purchase)
-Badazz Radio rotation is NOT a revenue split. It is an upfront, optional add-on purchase: $9.99/month on the Artist plan and $4.99/month on the Artist Pro plan. It purchases rotation placement; it does not change the splits above.
+Badazz Radio rotation is NOT a revenue split. It is an upfront, optional add-on purchase: $8.99/month on the Artist plan and $4.49/month on the Artist Pro plan. It purchases rotation placement; it does not change the splits above.
 
 ## Ticketing
 For eligible ticketed events, the applicable Boosie Network service fee is the current fee posted at the point of sale for that event.
