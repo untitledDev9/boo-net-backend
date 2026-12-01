@@ -55,7 +55,10 @@ export function queryFilters(spec: ResourceSpec, query: Request['query']): Recor
   return out;
 }
 
-/** Parse "-field"/"field" into a Mongo sort object, tie-breaking on creation time. */
+/**
+ * Parse "-field"/"field" into a Mongo sort object. Ties are broken by the manual order (so menus, footer columns and
+ * cards that share a value keep the sequence set in the admin), then newest first.
+ */
 export function sortFor(spec: ResourceSpec, requested?: string): Record<string, 1 | -1> {
   const allowed = new Set([...spec.fields.map((f) => f.name), 'createdAt', 'updatedAt', ...(spec.publishable ? ['sortOrder', 'status', 'publishAt'] : [])]);
   const pick = (s: string): Record<string, 1 | -1> | null => {
@@ -64,7 +67,10 @@ export function sortFor(spec: ResourceSpec, requested?: string): Record<string, 
     return allowed.has(name) ? { [name]: desc ? -1 : 1 } : null;
   };
   const chosen = (requested && pick(requested)) || (spec.defaultSort && pick(spec.defaultSort)) || (spec.publishable ? { sortOrder: 1 as const } : { createdAt: -1 as const });
-  return { ...chosen, createdAt: -1 };
+  const out: Record<string, 1 | -1> = { ...chosen };
+  if (spec.publishable && !out.sortOrder) out.sortOrder = 1;
+  if (!out.createdAt) out.createdAt = -1;
+  return out;
 }
 
 export const escapeRegex = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

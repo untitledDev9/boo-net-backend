@@ -369,7 +369,7 @@ export const RESOURCES: ResourceSpec[] = [
       text('description', 'Description'),
       str('fulfilmentBadge', 'Badge', { default: '4W' }),
       str('externalUrl', 'Checkout / fulfilment link'),
-      objList('variants', 'Variants', [str('label', 'Label'), money('price', 'Price')]),
+      objList('variants', 'Variants', [str('label', 'Label'), money('price', 'Price'), str('color', 'Colour'), str('swatch', 'Colour code (#000000)'), str('size', 'Size'), str('image', 'Picture address')]),
       bool('featured', 'Featured', { list: true, filter: true }),
     ],
   },

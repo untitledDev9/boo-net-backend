@@ -70,6 +70,12 @@ async function prepareSubmission(spec: ResourceSpec, data: Record<string, any>):
   return data;
 }
 
+/** Where a paid or members-only video plays from is never sent to the public. */
+function forPublic<T extends Record<string, any>>(spec: ResourceSpec, item: T): T {
+  if (spec.key !== 'video' || item.access === 'free') return item;
+  return { ...item, playbackProvider: 'none', playbackRef: null };
+}
+
 export function publicRouter(): Router {
   const router = Router();
 
@@ -104,13 +110,13 @@ export function publicRouter(): Router {
           const filter = { ...publishedFilter(spec), ...queryFilters(spec, req.query) };
           if (spec.key === 'comment' && !req.query.video) throw new HttpError(400, 'video is required');
           const docs = await Model.find(filter).sort(sortFor(spec, typeof req.query.sort === 'string' ? req.query.sort : undefined)).limit(limit).populate(populate).lean();
-          res.json({ items: docs.map((d) => serialize(spec, d)) });
+          res.json({ items: docs.map((d) => forPublic(spec, serialize(spec, d))) });
         });
         if (spec.slugFrom) {
           router.get(`${base}/:slug`, async (req, res) => {
             const doc = await Model.findOne({ slug: String(req.params.slug).toLowerCase(), ...publishedFilter(spec) }).populate(populate).lean();
             if (!doc) throw new HttpError(404, `${spec.singular} not found`);
-            res.json(serialize(spec, doc));
+            res.json(forPublic(spec, serialize(spec, doc)));
           });
         }
       }
