@@ -170,6 +170,12 @@ export async function resolveChat(threadId: string): Promise<void> {
   emitNotifyRefresh();
 }
 
+/** Remove every alert about a deleted chat, since they carry the person's name and words. */
+export async function forgetChat(threadId: string): Promise<void> {
+  await Notification.deleteMany({ entity: 'chatThread', entityId: threadId });
+  emitNotifyRefresh();
+}
+
 // ───────── Phone / desktop push ─────────
 interface PushPayload {
   id: string;

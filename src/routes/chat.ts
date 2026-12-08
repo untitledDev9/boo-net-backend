@@ -21,7 +21,9 @@ import {
   totalUnreadForStaff,
   visitorSend,
   createThread,
+  deleteThread,
 } from '../services/chat.js';
+import { audit } from '../services/content.js';
 
 const idParam = z.string().regex(/^[a-f0-9]{24}$/i);
 const idOf = (req: Request): string => {
@@ -139,6 +141,15 @@ export function adminChatRouter(env: Env): Router {
   router.patch('/threads/:id', async (req, res) => {
     const body = z.object({ status: z.enum(['open', 'closed']) }).parse(req.body);
     res.json({ thread: serializeThread(await setThreadStatus(idOf(req), body.status)) });
+  });
+
+  // Support staff can answer and close chats; erasing one is for admins.
+  router.delete('/threads/:id', requireRole('superadmin', 'admin'), async (req, res) => {
+    const id = idOf(req);
+    await deleteThread(id);
+    // No name or email here: the point of deleting is that the person's details are gone.
+    await audit(req, 'delete', 'chatThread', id, 'Deleted a chat conversation');
+    res.json({ ok: true, deleted: true });
   });
 
   return router;

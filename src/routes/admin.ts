@@ -81,7 +81,13 @@ export function adminRouter(env: Env, storage: MediaStorage): Router {
     if (CHAT_ROLES.includes(role)) inbox.unshift({ key: 'chat', path: 'chat', label: 'Customer chats', waiting: await ChatThread.countDocuments({ unreadStaff: { $gt: 0 } }) });
     const next = await modelOf('tourDate').findOne({ status: 'published', phase: 'upcoming', date: { $gte: new Date() } }).sort({ date: 1 }).lean();
     const recent = ['superadmin', 'admin'].includes(role) ? await AuditLog.find().sort({ at: -1 }).limit(10).lean() : [];
+    // Soonest first; an event stays listed for a day after it starts.
+    const upcoming = visible.some((r) => r.key === 'event')
+      ? await modelOf('event').find({ status: { $ne: 'archived' }, date: { $gte: new Date(Date.now() - 86_400_000) } }).sort({ date: 1 }).limit(5).lean()
+      : [];
+    content.sort((a, b) => MODULE_ORDER.indexOf(a.module) - MODULE_ORDER.indexOf(b.module));
     res.json({
+      upcomingEvents: (upcoming as Record<string, any>[]).map((e) => ({ id: String(e._id), title: e.title, date: e.date, city: e.city ?? '', ticketPrice: e.ticketPrice ?? null, status: e.status })),
       content,
       inbox,
       nextTourDate: next ? { city: (next as Record<string, any>).city, date: (next as Record<string, any>).date } : null,

@@ -292,7 +292,37 @@ export const RESOURCES: ResourceSpec[] = [
 
   // ───────────────────────── Tour & events ─────────────────────────
   {
-    key: 'tour', path: 'tour', label: 'Tour Page', singular: 'Tour page', module: 'Tour',
+    key: 'event', path: 'events', label: 'Events', singular: 'Event', module: 'Events',
+    publishable: true, orderable: true, publicRead: true, slugFrom: 'title', writeRoles: CONTENT, titleField: 'title', searchFields: ['title', 'city'], defaultSort: 'date',
+    fields: [
+      str('title', 'Title', { required: true, list: true }),
+      date('date', 'Date & time', { required: true, list: true }),
+      str('city', 'City', { list: true }),
+      str('venue', 'Venue'),
+      media('image', 'Image'),
+      money('ticketPrice', 'Ticket price', { list: true, help: 'Shown on the site next to the event. Leave empty to show no price.' }),
+      str('ticketUrl', 'Ticket link'),
+      text('description', 'Description'),
+    ],
+  },
+  {
+    key: 'tourDate', path: 'tour-dates', label: 'Tour Dates', singular: 'Tour date', module: 'Events',
+    publishable: true, orderable: true, publicRead: true, writeRoles: CONTENT, titleField: 'city', searchFields: ['city', 'venue'], defaultSort: 'date',
+    fields: [
+      date('date', 'Date & time', { required: true, list: true }),
+      str('city', 'City', { required: true, list: true }),
+      str('state', 'State', { list: true }),
+      str('venue', 'Venue', { list: true }),
+      str('doorsTime', 'Time label', { help: 'e.g. 8:00 PM' }),
+      money('ticketPrice', 'Ticket price', { list: true, help: 'Shown on the site next to the show. Leave empty to show no price.' }),
+      str('ticketUrl', 'Ticket link'),
+      strList('lineup', 'Lineup'),
+      str('specialGuest', 'Special guest'),
+      sel('phase', 'Phase', ['upcoming', 'past', 'cancelled'], { list: true, filter: true }),
+    ],
+  },
+  {
+    key: 'tour', path: 'tour', label: 'Tour Page', singular: 'Tour page', module: 'Events',
     singleton: true, publishable: false, publicRead: true, writeRoles: CONTENT, titleField: 'headline', searchFields: ['headline'],
     fields: [
       str('kicker', 'Kicker', { default: 'The Biggest Tour of 2026' }),
@@ -303,34 +333,6 @@ export const RESOURCES: ResourceSpec[] = [
       str('tourName', 'Tour name (short)', { default: 'Cash Money & No Limit Tour' }),
       str('eventsExternalLabel', 'Events link label', { default: 'BROWSE BOOSIEEVENTS.COM' }),
       str('eventsExternalUrl', 'Events link URL', { default: 'https://boosieevents.com' }),
-    ],
-  },
-  {
-    key: 'tourDate', path: 'tour-dates', label: 'Tour Dates', singular: 'Tour date', module: 'Tour',
-    publishable: true, orderable: true, publicRead: true, writeRoles: CONTENT, titleField: 'city', searchFields: ['city', 'venue'], defaultSort: 'date',
-    fields: [
-      date('date', 'Date & time', { required: true, list: true }),
-      str('city', 'City', { required: true, list: true }),
-      str('state', 'State', { list: true }),
-      str('venue', 'Venue', { list: true }),
-      str('doorsTime', 'Time label', { help: 'e.g. 8:00 PM' }),
-      str('ticketUrl', 'Ticket link'),
-      strList('lineup', 'Lineup'),
-      str('specialGuest', 'Special guest'),
-      sel('phase', 'Phase', ['upcoming', 'past', 'cancelled'], { list: true, filter: true }),
-    ],
-  },
-  {
-    key: 'event', path: 'events', label: 'Events', singular: 'Event', module: 'Tour',
-    publishable: true, orderable: true, publicRead: true, slugFrom: 'title', writeRoles: CONTENT, titleField: 'title', searchFields: ['title', 'city'], defaultSort: 'date',
-    fields: [
-      str('title', 'Title', { required: true, list: true }),
-      date('date', 'Date & time', { required: true, list: true }),
-      str('city', 'City', { list: true }),
-      str('venue', 'Venue'),
-      media('image', 'Image'),
-      str('ticketUrl', 'Ticket link'),
-      text('description', 'Description'),
     ],
   },
 
@@ -583,4 +585,4 @@ export const RESOURCE_BY_PATH = new Map(RESOURCES.map((r) => [r.path, r]));
 export const readRolesOf = (r: ResourceSpec): Role[] => r.readRoles ?? Array.from(new Set<Role>([...r.writeRoles, 'support']));
 
 /** Admin sidebar modules in display order. */
-export const MODULE_ORDER = ['Site', 'Homepage', 'Watch', 'Music', 'Live', 'Tour', 'Culture', 'Shop', 'Shoutouts', 'Membership', 'Work With Us', 'Legal', 'Inbox'];
+export const MODULE_ORDER = ['Events', 'Inbox', 'Shop', 'Shoutouts', 'Membership', 'Music', 'Watch', 'Live', 'Homepage', 'Culture', 'Work With Us', 'Site', 'Legal'];

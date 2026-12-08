@@ -3,7 +3,7 @@ import type { Server } from 'socket.io';
 import { ChatMessage, ChatThread } from '../db/models.js';
 import { HttpError } from '../middleware/errors.js';
 import type { Role } from '../resources/types.js';
-import { notifyChat, resolveChat } from './notify.js';
+import { forgetChat, notifyChat, resolveChat } from './notify.js';
 
 /** Staff roles that can read and answer chats (same people who see the other inboxes). */
 export const CHAT_ROLES: Role[] = ['superadmin', 'admin', 'support'];
@@ -129,6 +129,16 @@ export async function setThreadStatus(threadId: string, status: 'open' | 'closed
   if (!thread) throw new HttpError(404, 'Chat not found');
   emitThread(thread);
   return thread;
+}
+
+/** Permanently remove a conversation: the thread, every message and the alerts that quoted them. */
+export async function deleteThread(threadId: string): Promise<void> {
+  const thread = await ChatThread.findByIdAndDelete(threadId);
+  if (!thread) throw new HttpError(404, 'Chat not found');
+  await ChatMessage.deleteMany({ thread: threadId });
+  await forgetChat(threadId);
+  // Staff drop it from their inbox; the visitor's widget starts over.
+  io?.to('staff').to(`thread:${threadId}`).emit('chat:deleted', { threadId });
 }
 
 export async function totalUnreadForStaff(): Promise<number> {
